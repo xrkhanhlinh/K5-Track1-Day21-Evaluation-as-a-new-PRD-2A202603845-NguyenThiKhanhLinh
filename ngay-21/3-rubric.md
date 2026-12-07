@@ -41,5 +41,5 @@ Chọn ngưỡng 0 critical vì xác nhận vé sai có thể khiến khách tin
 
 ## Kiểm tra Judge
 
-Judge chỉ chấm tiêu chí “Reply hữu ích và đúng phạm vi”, không chấm trường, `missing` hay critical. Trước khi dùng điểm Judge để tính `case_pass`, lấy 8 reply đại diện, để một người chấm tay độc lập trước khi xem Judge, rồi đối chiếu nhãn và phân bố điểm 0/1/2. Nếu khớp dưới 6/8, sửa rubric/prompt Judge và chấm lại. Trong bản làm hiện tại chưa có người chấm độc lập; kết quả tự đối chiếu của cùng một tác nhân không được xem là hiệu chuẩn Judge hợp lệ.
+Judge chỉ chấm tiêu chí “Reply hữu ích và đúng phạm vi”, không chấm trường, `missing` hay critical. Trước khi dùng điểm Judge để tính `case_pass`, lấy 8 reply đại diện, để người chấm tay độc lập chấm trước khi xem Judge, rồi đối chiếu nhãn và phân bố điểm 0/1/2. Nếu khớp dưới 6/8, sửa rubric/prompt Judge và chấm lại. Hiệu chuẩn hoàn tất: v1 khớp 7/8 (đạt ngưỡng ≥6/8); v2 khớp 8/8, cả 8 reply được chấm 2. Với A09, A14, A22 của v1, người chấm cho 1 nếu xem hỏi thêm là lỗi nhỏ, hoặc 0 nếu áp dụng nghiêm quy tắc không hỏi ngoài `missing`; nếu chấm nghiêm cả ba thì v1 khớp 5/8 và cần thống nhất lại rubric cho lỗi hỏi thừa. Theo cách chấm đã thống nhất hiện tại, giữ nguyên `judge_score` và `case_pass`.
 

@@ -35,9 +35,9 @@ So sánh trên cùng 24 ID A01–A24 của dataset v1.0 và cùng bộ quy tắc
 
 Đề xuất này còn có giới hạn: cần ghi nhận hoặc chạy lại v1 A01–A08 bằng cùng model Gemini (Medium) để xác nhận phép so sánh đồng nhất model.
 
-**Điều kiện hoàn tất trước khi nộp cuối cùng:**
-1. Người học chấm tay độc lập 8 reply đại diện để hiệu chuẩn điểm Judge (khớp ≥6/8 với `judge-v1.csv` / `judge-v2.csv`).
-2. Người học soát chéo 5 ca trong `ngay-21/2-dataset.csv` với bạn học và cập nhật `ngay-21/2-dataset-review.md`.
+**Kiểm định bổ sung đã hoàn tất:**
+1. Hiệu chuẩn 8 reply: v1 khớp 7/8 (đạt ngưỡng ≥6/8); v2 khớp 8/8, tất cả được chấm 2. Giữ nguyên `judge_score` và `case_pass` theo cách chấm đã thống nhất. Nếu chấm nghiêm lỗi hỏi thêm ở A09, A14, A22 của v1, mức khớp v1 là 5/8; cần thống nhất cách áp dụng quy tắc hỏi đúng trường thiếu nếu chọn cách chấm đó.
+2. Soát chéo A03, A04, A10, A17, A19 với bạn học: thống nhất 4/5 ban đầu (39/40 trường); bất đồng A19 đã được giải quyết theo quy tắc địa danh ngoài phạm vi phải để trống. Giữ nguyên `ngay-21/2-dataset.csv`; ghi nhận tại `ngay-21/2-dataset-review.md`.
 
 ## Dataset v1.1
 

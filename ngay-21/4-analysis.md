@@ -58,4 +58,4 @@ Có 3 ca bị gắn `critical=1` sau khi rà tay reply: **A04, A16, A18** (cùng
 
 - Kiểm định dạng/điểm: `ket-qua/v1.csv` có 24 ID, đủ cột output và cột `ok_*`; `cham_ket_qua.py` chạy khớp số liệu cấu trúc 8/24 ca (173/192 trường).
 - Judge độc lập chạy qua subagent riêng theo `ngay-21/prompts/judge.md` (chỉ đọc input, expected fields tham khảo và reply), kết quả lưu tại `ket-qua/judge-v1.csv`.
-- **Giới hạn còn lại:** Chưa có người chấm tay độc lập đối chiếu 8 reply đại diện với Judge (hiệu chuẩn ≥6/8) và chưa có bạn học soát chéo 5 ca dataset.
+- **Kiểm định bổ sung:** Người học báo cáo hiệu chuẩn 8 reply đạt 7/8 với Judge trên v1 và 8/8 trên v2 (tất cả 2 điểm); giữ nguyên `judge_score` và `case_pass`. Soát chéo với bạn học đạt 4/5 ca ban đầu (39/40 trường); bất đồng A19 được giải quyết theo quy tắc để trống địa danh ngoài phạm vi, không sửa ground truth. Chi tiết tại `2-dataset-review.md` và `5-decision.md`.

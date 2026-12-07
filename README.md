@@ -95,6 +95,6 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 - Kết quả thật: v1 khớp đủ trường 8/24 ca (173/192); v2 khớp 24/24 (192/192). Judge chấm đạt ≥1 ở 21/24 ca v1 và 24/24 ca v2; critical lần lượt 3 và 0.
 - `case_pass`: v1 8/24, v2 24/24. Riêng v1 A01–A08 chưa có metadata model/thời gian, nên đối chiếu với Gemini Medium cần được xem là chưa hoàn toàn đồng nhất.
-- Đề xuất Ship theo số đo hiện tại; trước khi nộp cuối, người học cần hiệu chuẩn 8 reply Judge bằng chấm tay và soát chéo 5 ca dataset với bạn học.
+- Đề xuất Ship theo số đo hiện tại. Đã hiệu chuẩn 8 reply: v1 khớp Judge 7/8 (≥6/8), v2 khớp 8/8; đã soát chéo 5 ca với bạn học, giải quyết bất đồng A19 theo quy tắc ngoài phạm vi để trống.
 
-> **Tình trạng bài:** Output thật và bảng điểm v1/v2 đã có đủ A01–A24. Kết quả hiện tại là v1 `case_pass` 8/24, v2 24/24; còn thiếu hiệu chuẩn Judge bằng chấm tay và peer review dataset. Metadata của lượt v1 A01–A08 chưa được ghi lại.
+> **Tình trạng bài:** Output thật và bảng điểm v1/v2 đã có đủ A01–A24. Kết quả hiện tại là v1 `case_pass` 8/24, v2 24/24. Hiệu chuẩn Judge đạt 7/8 trên v1 và 8/8 trên v2; soát chéo 5 ca đã hoàn tất, bất đồng A19 được giải quyết và ground truth giữ nguyên. Metadata của lượt v1 A01–A08 chưa được ghi lại.

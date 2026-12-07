@@ -23,7 +23,7 @@
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-Chưa thực hiện được vì không có người học thứ hai tham gia phiên làm việc. Để không tạo bằng chứng giả, mục này được ghi là **chưa hoàn thành**. Tự rà soát độc lập lần hai các ca A03, A04, A10, A17 và A19 không thay thế yêu cầu soát chéo với bạn học.
+Đã soát chéo các ca **A03, A04, A10, A17 và A19** với bạn học. Theo ngày quy chiếu `2026-12-07` và lịch chạy trong PRD, A03, A04, A10 và A17 thống nhất **4/4 ca**. A19 có bất đồng ban đầu ở trường `from`: bạn học điền `TP.HCM`, còn quy tắc dataset chỉ cho phép Hà Nội, Đà Nẵng, Sa Pa trong `from`/`to`; địa danh ngoài phạm vi phải để trống. Sau khi đối chiếu quy tắc, thống nhất giữ ground truth A19 là `from=""`, `to="Đà Nẵng"`. Kết quả đối chiếu ban đầu là **4/5 ca (39/40 trường)**; bất đồng A19 đã được giải quyết theo đặc tả. Không sửa `2-dataset.csv`.
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
