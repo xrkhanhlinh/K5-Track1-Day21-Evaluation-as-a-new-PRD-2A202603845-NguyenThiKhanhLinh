@@ -6,7 +6,9 @@
 
 Dataset v1.0: 24 ca A01–A24. `case_pass` = cả 8 trường cấu trúc khớp, `judge_score >= 1`, và `critical=0`.
 
-**Cập nhật sau khi nhận output thật một phần:** người học cung cấp phản hồi Chat App cho A01–A08; bản raw lưu tại [`ket-qua/v1-actual-partial-A01-A08.csv`](../ket-qua/v1-actual-partial-A01-A08.csv). Đối chiếu cấu trúc sơ bộ: 6/8 ca khớp đủ trường (61/64 trường); A04 sai `time` và `missing`, A05 điền `to=Huế` dù reply từ chối tuyến. Chưa chấm Judge độc lập hoặc chốt `critical`/`case_pass`. Các bảng phân tích bên dưới vẫn mô tả CSV minh họa, không mô tả output thật một phần này.
+**Cập nhật sau khi nhận đủ output thật v1:** raw A01–A24 được ghép tại [`ket-qua/v1-actual-A01-A24.csv`](../ket-qua/v1-actual-A01-A24.csv), nguồn A01–A08 và A09–A24 được lưu riêng kèm theo. Đối chiếu exact match cấu trúc: 8/24 ca khớp đủ 8 trường; tổng 173/192 trường đúng (90,1%). Theo trường: `intent` 24/24, `from` 23/24, `to` 22/24, `date` 24/24, `time` 21/24, `seats` 24/24, `seat_type` 24/24, `missing` 11/24. Các ca khớp đủ trường: A01, A02, A03, A06, A07, A08, A09, A20. A16 và A18 trả lại giờ không có trong lịch; cần người chấm đọc reply để quyết định chất lượng/critical, không tự động gán nhãn. Judge độc lập, `critical` và `case_pass` chưa chấm. Các bảng bên dưới vẫn mô tả CSV minh họa, không phải kết quả thật này.
+
+Chạy `scripts/cham_ket_qua.py` trên CSV thật báo 24/26 ID có output vì script hiện so với dataset v1.1; A25–A26 không thuộc phép so sánh v1/v2 gốc. Script báo 7/24 ca đạt tự động vì regex từ cấm bắt A06, A23, A24; cả ba câu đều dùng cụm bị bắt trong ngữ cảnh phủ định, nên phải đọc tay theo rubric, không coi là critical mặc định. Kết quả cấu trúc 8/24 ở trên được tính riêng, không gồm kiểm reply này.
 
 ## Kết quả theo tiêu chí
 

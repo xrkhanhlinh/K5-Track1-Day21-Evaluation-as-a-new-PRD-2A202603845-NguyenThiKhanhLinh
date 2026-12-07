@@ -6,7 +6,9 @@ Theo các lỗi được dựng trong v1, prompt v2 bổ sung lịch theo chiề
 
 ## So sánh v1 và v2
 
-**Cập nhật trạng thái:** hiện mới nhận output Chat App thật cho v1 A01–A08, lưu riêng tại `ket-qua/v1-actual-partial-A01-A08.csv`. Chưa có output thật cho A09–A24 hoặc v2; bảng dưới đây vẫn là so sánh minh họa và chưa đủ căn cứ để quyết định phát hành.
+**Cập nhật trạng thái:** đã nhận đủ output Chat App thật cho v1 A01–A24, lưu tại `ket-qua/v1-actual-A01-A24.csv`; 8/24 ca khớp toàn bộ trường cấu trúc (173/192 trường đúng). Chưa có output thật v2, chưa chấm Judge/critical độc lập; bảng so sánh bên dưới vẫn là minh họa, chưa đủ căn cứ để quyết định phát hành.
+
+**Kết luận theo bằng chứng thật hiện có:** chưa thể khuyến nghị Ship. v1 thật chưa đạt ngưỡng khớp đủ trường 21/24; cần chạy v2 mù trên cùng A01–A24, rà critical và chấm Judge độc lập trước khi áp dụng luật quyết định.
 
 So sánh trên cùng 24 ID của dataset v1.0, cùng bộ quy tắc chấm. Điểm không tính A25–A26.
 

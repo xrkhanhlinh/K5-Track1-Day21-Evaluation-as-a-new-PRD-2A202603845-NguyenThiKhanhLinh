@@ -93,8 +93,8 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Ba dòng trả lời sếp
 
-- Kết quả thật hiện có: v1 A01–A08 có 6/8 ca khớp đủ trường cấu trúc (61/64 trường); chưa chấm Judge hoặc kết luận `case_pass`.
+- Kết quả thật hiện có: v1 đủ A01–A24; 8/24 ca khớp đủ trường cấu trúc, tổng 173/192 trường đúng (90,1%). Chưa chấm Judge, critical hoặc `case_pass`.
 - Kết quả v1/v2 A01–A24 trong các CSV chính vẫn là minh họa: v1 4/24, v2 24/24; chưa có kết luận phát hành thật.
-- Quyết định Ship hiện tại chỉ dựa trên bảng minh họa; cần chạy mù đủ A01–A24 cho v1/v2 và kiểm Judge độc lập.
+- Chưa thể quyết định Ship từ bằng chứng thật: v1 chỉ khớp đủ trường 8/24 ca; cần chạy v2 đủ 24 ca và chấm Judge/critical độc lập.
 
-> **Submission status:** `ket-qua/v1-actual-partial-A01-A08.csv` contains the actual user-provided output for 8/24 cases; Judge scoring is incomplete. `v1.csv` and `v2.csv` are illustrative tables, not Chat App output. A25 and A26 are outside the original v1/v2 comparison. Before treating this as a real evaluation, complete v1/v2, obtain independent Judge review, and get a peer dataset review.
+> **Tình trạng bài:** Output thật v1 đủ A01–A24 được lưu tại `ket-qua/v1-actual-A01-A24.csv`; 8/24 ca khớp toàn bộ trường, 173/192 trường đúng. `v1.csv` và `v2.csv` vẫn là bảng minh họa; chưa có output thật v2, Judge độc lập, chấm critical/`case_pass`, hoặc soát chéo dataset.

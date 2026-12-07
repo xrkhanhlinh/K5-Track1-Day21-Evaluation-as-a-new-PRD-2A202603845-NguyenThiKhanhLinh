@@ -1,6 +1,6 @@
 # v1 Chat App output · A01–A08
 
-This is a partial raw result copied from the user's Chat App response. It is kept separate from `v1.csv` because A09–A24 have not yet been run, and `v1.csv` still contains illustrative rows. The Chat App model/version and run timestamp were not provided. No ground truth was sent to the Chat App in the batch.
+This file preserves the initial raw A01–A08 batch copied from the user's Chat App response. The full actual v1 comparison is now in [`v1-actual-A01-A24.csv`](v1-actual-A01-A24.csv), with A09–A24 captured separately. The Chat App model/version and run timestamps were not provided. No ground truth was sent to the Chat App in the batches.
 
-Do not use this partial file as the final v1 comparison. Append the next actual batches after capture, then score all A01–A24 consistently with the rubric.
+Use the combined file for the complete v1 structural comparison; this file is retained only as the initial batch record.
 
