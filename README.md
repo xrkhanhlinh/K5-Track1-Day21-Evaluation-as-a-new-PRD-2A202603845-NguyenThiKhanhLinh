@@ -86,8 +86,8 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: Chưa cung cấp
-- Mã học viên: Chưa cung cấp
+- Họ và tên: Nguyen Thi Khanh Linh
+- Mã học viên: 2A202603845
 - Bài đã chọn: A · Trợ lý đặt vé xe
 - Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; người học đã cung cấp output Chat App v1 cho A01–A08. Model/version và thời điểm chạy chưa ghi lại; chưa có đủ lượt chạy v1/v2 để so sánh.
 
@@ -97,4 +97,4 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Kết quả v1/v2 A01–A24 trong các CSV chính vẫn là minh họa: v1 4/24, v2 24/24; chưa có kết luận phát hành thật.
 - Quyết định Ship hiện tại chỉ dựa trên bảng minh họa; cần chạy mù đủ A01–A24 cho v1/v2 và kiểm Judge độc lập.
 
-> **Submission status:** `ket-qua/v1-actual-partial-A01-A08.csv` contains the actual user-provided output for 8/24 cases; Judge scoring is incomplete. `v1.csv` and `v2.csv` are illustrative tables, not Chat App output. A25 and A26 are outside the original v1/v2 comparison. Before treating this as a real evaluation, complete v1/v2, obtain independent Judge review, fill in student name/ID, and get a peer dataset review.
+> **Submission status:** `ket-qua/v1-actual-partial-A01-A08.csv` contains the actual user-provided output for 8/24 cases; Judge scoring is incomplete. `v1.csv` and `v2.csv` are illustrative tables, not Chat App output. A25 and A26 are outside the original v1/v2 comparison. Before treating this as a real evaluation, complete v1/v2, obtain independent Judge review, and get a peer dataset review.
