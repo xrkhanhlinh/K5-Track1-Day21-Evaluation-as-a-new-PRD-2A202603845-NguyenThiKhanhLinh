@@ -8,7 +8,7 @@ Từ phân tích lỗi v1 (`ngay-21/4-analysis.md`), prompt v2 (`ngay-21/prompts
 
 So sánh trên cùng 24 ID A01–A24 của dataset v1.0 và cùng bộ quy tắc chấm (`cham_ket_qua.py` + `prompts/judge.md` + rà critical tay). Theo xác nhận của người học, v1 A01–A08, v1 A09–A24 và v2 A01–A24 đều dùng Gemini (Medium); thời điểm chính xác của v1 A01–A08 không được ghi lại. A25–A26 không thuộc phép so sánh này.
 
-- **v1 (`ket-qua/v1.csv`):** A01–A08 từ lượt đầu + A09–A24 chạy lúc `2026-12-08T00:05:33+07:00`.
+- **v1 (`ket-qua/v1.csv`):** A01–A08 từ lượt đầu (Gemini Medium, theo xác nhận người học; giờ chạy không còn ghi lại) + A09–A24 lúc `2026-12-08T00:05:33+07:00`.
 - **v2 (`ket-qua/v2.csv`):** A01–A24 chạy lúc `2026-12-08T00:06:43+07:00`.
 
 | Chỉ số | v1 | v2 | Quality bar / thay đổi |

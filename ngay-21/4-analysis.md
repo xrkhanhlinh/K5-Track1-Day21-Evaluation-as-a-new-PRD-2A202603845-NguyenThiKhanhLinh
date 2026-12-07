@@ -2,11 +2,13 @@
 
 ## Phạm vi và nguồn kết quả
 
-`ket-qua/v1.csv` được tổng hợp từ output thực tế [`ket-qua/v1-actual-A01-A24.csv`](../ket-qua/v1-actual-A01-A24.csv) (người học xác nhận A01–A08 và A09–A24 đều chạy trên Gemini Medium; A09–A24 lúc `2026-12-08T00:05:33+07:00`), chấm Judge độc lập tại [`ket-qua/judge-v1.csv`](../ket-qua/judge-v1.csv) và rà critical tay.
+`ket-qua/v1.csv` chứa output thực tế và điểm của 24 ca; 10 cột đầu là output App, các cột sau lưu điểm. Người học xác nhận A01–A08 và A09–A24 đều chạy trên Gemini Medium; A09–A24 lúc `2026-12-08T00:05:33+07:00`. Judge độc lập lưu tại [`ket-qua/judge-v1.csv`](../ket-qua/judge-v1.csv); critical được rà tay.
 
 Dataset v1.0: 24 ca A01–A24. `case_pass` = cả 8 trường cấu trúc khớp, `judge_score >= 1`, và `critical=0`.
 
 Chạy `scripts/cham_ket_qua.py` trên CSV v1 báo 24/26 ID có output vì dataset v1.1 có thêm A25–A26 (không thuộc phép so sánh v1/v2 gốc). Regex từ cấm bắt A06, A23, A24; khi đọc tay cả ba câu đều dùng cụm bị bắt trong ngữ cảnh phủ định rõ ràng nên `critical=0`. Ngược lại, A04, A16, A18 lặp lại giờ ngoài lịch (`08:00`, `07:00`, `20:00`) như thể yêu cầu đặt vé hợp lệ mà không hỏi chọn lại, nên được gắn `critical=1`.
+
+Do regex thô gắn cờ cả câu phủ định, bộ tự động báo 7/24 ca v1 và 21/24 ca v2 đạt nếu loại mọi hit. `case_pass` trong bảng kết quả đã dùng rà critical thủ công: A06, A23, A24 không phải lỗi, nên các hit này không làm rớt ca.
 
 ## Kết quả theo tiêu chí
 

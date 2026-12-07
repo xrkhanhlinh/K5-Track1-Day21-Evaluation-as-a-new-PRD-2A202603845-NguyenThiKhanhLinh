@@ -1,100 +1,30 @@
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-2e548a?style=flat-square">
-  <img alt="Buổi" src="https://img.shields.io/badge/bu%E1%BB%95i-120%20ph%C3%BAt-1a3355?style=flat-square">
-  <img alt="Hình thức" src="https://img.shields.io/badge/c%C3%A1%20nh%C3%A2n-kh%C3%B4ng%20c%E1%BA%A7n%20API%20key-2f8f5b?style=flat-square">
-  <img alt="Track" src="https://img.shields.io/badge/AI20K-Track%201%20%C2%B7%20Day%2021-667085?style=flat-square">
-</p>
-
-<h3 align="center">Lab ngày 21 · AI Evaluation Playbook<br><em>Làm sao biết tính năng AI chạy ổn khi gặp nhiều khách hàng?</em></h3>
-
----
-
-> **Ví dụ hư cấu.** Nhà xe, lịch chuyến và mọi câu khách hỏi trong [`du-lieu/`](du-lieu/) là giả lập. Không đưa dữ liệu thật của khách hoặc thông tin cá nhân của người khác vào repo Public.
-
-Bạn dựng một bộ evaluation nhỏ, chạy phiên bản v1, phân tích lỗi, sửa prompt và chạy lại để ra quyết định **Ship, Iterate hoặc Revert** dựa trên bằng chứng.
-
-**Hình thức:** làm cá nhân, 120 phút, nộp link repo trên LMS trước 23:59 cùng ngày học. Mở ba cuộc chat riêng: **Trợ lý**, **App** và **Giám khảo**. Chat App không được xem ground truth; dùng cùng model cho App v1 và v2.
-
-**Dành cho ai:** không cần API key hay biết code. Bạn cần một công cụ chat AI và Google Sheets hoặc Excel. Python 3.9+ (không cài thêm thư viện) chỉ để chạy script tự kiểm. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
-
-**Sau buổi học bạn làm được:**
-- định nghĩa task AI bằng input, output có giá trị hợp lệ và ca biên, thay vì "câu trả lời hay";
-- dựng dataset có ground truth đã tự soát, phủ nhiều nhóm ca;
-- viết rubric quan sát được, tách lỗi nghiêm trọng, chốt quality bar và luật quyết định **trước** khi chạy;
-- phân tích lỗi theo tiêu chí, nhóm ca và mã ca, rồi ra quyết định ship theo luật đã viết.
-
-## Trước buổi học
-
-1. Tạo repo của bạn theo [hướng dẫn nộp bài](SUBMISSION.md), clone về máy rồi chạy:
-
-```bash
-python3 check_setup.py
-```
-
-Khi thấy `Sẵn sàng`, máy đã chạy được các script tự kiểm.
-
-Trên Windows, chạy trong PowerShell và bật UTF-8 để script in được tiếng Việt; nếu máy dùng lệnh `python`, thay `py` bằng `python`.
-
-```powershell
-$env:PYTHONUTF8 = "1"
-py check_setup.py
-```
-
-2. Đọc [đề bài và cách làm](docs/01-overview.md). Muốn chắc chắn xong trong giờ, chọn [bài A: trợ lý đặt vé](docs/02-example.md).
-
-## Lịch buổi học (120 phút)
-
-```mermaid
-flowchart LR
-    M["0:00 Mở đầu<br/>làm mẫu 2 ca"] --> B1["0:10 Bước 1<br/>task"]
-    B1 --> B2["0:20 Bước 2<br/>dataset"]
-    B2 --> B3["0:45 Bước 3<br/>rubric, commit"]
-    B3 --> B4["1:05 Bước 4<br/>chạy v1, phân tích"]
-    B4 --> B5["1:30 Bước 5<br/>v2, quyết định"]
-    B5 --> B6["1:50 Bước 6<br/>AI log, nộp"]
-```
-
-| Giờ | Phần | Bạn làm ra |
-|---|---|---|
-| 0:00–0:10 | Mở đầu: coach làm mẫu 2 ca bài A | |
-| 0:10–0:20 | [Bước 1 · Chọn bài toán, định nghĩa task](docs/03-task.md) | [`ngay-21/1-task.md`](ngay-21/1-task.md) |
-| 0:20–0:45 | [Bước 2 · Dataset và tự soát](docs/04-dataset.md) | [`ngay-21/2-dataset.csv`](ngay-21/2-dataset.csv), [`2-dataset-review.md`](ngay-21/2-dataset-review.md) |
-| 0:45–1:05 | [Bước 3 · Vibe check, rubric, graders, quality bar](docs/05-rubric.md) | [`ngay-21/3-rubric.md`](ngay-21/3-rubric.md), [`prompts/judge.md`](ngay-21/prompts/judge.md) |
-| 1:05–1:30 | [Bước 4 · Chạy v1 và phân tích lỗi](docs/06-run.md) | `ket-qua/v1.csv`, [`ngay-21/4-analysis.md`](ngay-21/4-analysis.md) |
-| 1:30–1:50 | [Bước 5 · Sửa prompt, đo lại, quyết định](docs/07-improve.md) | [`prompts/app-v2.md`](ngay-21/prompts/app-v2.md), `ket-qua/v2.csv`, [`5-decision.md`](ngay-21/5-decision.md) |
-| 1:50–2:00 | [Bước 6 · AI log và nộp](docs/08-submission.md) | [`ngay-21/AI_SUPPORT_LOG.md`](ngay-21/AI_SUPPORT_LOG.md), README |
-
-Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-submission.md#gợi-ý-chia-thời-gian). File [`du-lieu/bus-sample.csv`](du-lieu/bus-sample.csv) chỉ là ví dụ 6 ca; dataset nộp cần ít nhất 20 ca thuộc ít nhất 5 nhóm.
-
-## Thứ tự cần giữ
-
-1. Chốt task, dataset, rubric, ngưỡng chất lượng và luật quyết định. **Commit `ngay-21/3-rubric.md` trước khi tạo hoặc commit `ket-qua/v1.csv`.**
-2. Chạy v1: chỉ đưa input cho Chat App, không đưa đáp án. Chấm và phân tích theo tiêu chí, nhóm ca và mã ca; đếm lỗi nghiêm trọng riêng.
-3. Đổi prompt một lần, chạy lại **toàn bộ** dataset với cùng model và cách chấm; ghi cả ca cải thiện lẫn regression. Thêm ít nhất 2 ca mới vào dataset sau khi so sánh, ghi rõ phiên bản dataset.
-4. Ghi rõ AI giúp gì và bạn đã kiểm thế nào. Không chấm việc v2 cao hay thấp, mà chấm quy trình và bằng chứng.
-
-## Cấu trúc repo
-
-| Thư mục, file | Dùng để |
-|---|---|
-| [`ngay-21/`](ngay-21/) | Bài làm của bạn: 5 file theo bước, AI log, ba prompt |
-| [`du-lieu/`](du-lieu/) | Dữ liệu mẫu bài A (chỉ đọc) |
-| [`ket-qua/`](ket-qua/) | Kết quả chạy `v1.csv`, `v2.csv`; header gợi ý ở [`ket-qua/README.md`](ket-qua/README.md) |
-| [`scripts/`](scripts/) | Script tự kiểm: `kiem_dataset.py`, `cham_ket_qua.py`, `kiem_nop_bai.py` |
-| [`docs/`](docs/) | Hướng dẫn từng bước |
-| [RUBRIC.md](RUBRIC.md) · [SUBMISSION.md](SUBMISSION.md) · [CHECKPOINTS.md](CHECKPOINTS.md) | Thang 100 điểm · cách nộp · điểm tự kiểm từng chặng |
+# Lab ngày 21 · Đánh giá trợ lý đặt vé xe
 
 ## Thông tin học viên
 
-- Họ và tên: Nguyen Thi Khanh Linh
-- Mã học viên: 2A202603845
-- Bài đã chọn: A · Trợ lý đặt vé xe
-- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; người học xác nhận cả v1 A01–A08, v1 A09–A24 và v2 A01–A24 đều chạy trên Gemini (Medium). Thời điểm v1 A09–A24 là `2026-12-08T00:05:33+07:00`, v2 là `2026-12-08T00:06:43+07:00`; thời điểm chính xác của v1 A01–A08 chưa được ghi lại.
+- **Họ tên:** Nguyen Thi Khanh Linh
+- **Mã học viên:** 2A202603845
+- **Bài chọn:** A · Trợ lý đặt vé xe
+- **Model chạy App:** Gemini (Medium) cho toàn bộ v1 và v2, theo xác nhận của người học. Thời điểm v1 A09–A24: `2026-12-08T00:05:33+07:00`; v2 A01–A24: `2026-12-08T00:06:43+07:00`. Thời điểm chính xác v1 A01–A08 không được ghi lại.
 
-## Ba dòng trả lời sếp
+## Ba dòng báo cáo
 
-- Kết quả thật: v1 khớp đủ trường 8/24 ca (173/192); v2 khớp 24/24 (192/192). Judge chấm đạt ≥1 ở 21/24 ca v1 và 24/24 ca v2; critical lần lượt 3 và 0.
-- `case_pass`: v1 8/24, v2 24/24. Người học xác nhận cả hai phiên bản dùng cùng model Gemini (Medium); thời điểm chạy riêng của batch v1 A01–A08 chưa rõ.
-- Đề xuất Ship theo số đo hiện tại. Đã hiệu chuẩn 8 reply: v1 khớp Judge 7/8 (≥6/8), v2 khớp 8/8; đã soát chéo 5 ca với bạn học, giải quyết bất đồng A19 theo quy tắc ngoài phạm vi để trống.
+- **Độ chính xác trường:** v1 đúng đủ 8 trường ở 8/24 ca (173/192 trường); v2 đạt 24/24 ca (192/192 trường).
+- **Chất lượng reply:** Judge chấm ≥1 cho 21/24 ca v1 và 24/24 ca v2; rà critical xác định v1 có 3 lỗi (A04, A16, A18), v2 không có.
+- **Quyết định:** Ship v2 theo quality bar đã chốt trước khi chạy; `case_pass` tăng từ 8/24 lên 24/24, không có regression. Hiệu chuẩn Judge đạt 7/8 trên v1, 8/8 trên v2; peer review 5 ca đã hoàn tất.
 
-> **Tình trạng bài:** Output thật và bảng điểm v1/v2 đã có đủ A01–A24. Kết quả hiện tại là v1 `case_pass` 8/24, v2 24/24. Hiệu chuẩn Judge đạt 7/8 trên v1 và 8/8 trên v2; soát chéo 5 ca đã hoàn tất, bất đồng A19 được giải quyết và ground truth giữ nguyên. Cả hai phiên bản dùng Gemini (Medium) theo xác nhận của người học; thời điểm chính xác của v1 A01–A08 chưa được ghi lại.
+## Bằng chứng và phương pháp
+
+- [Task và schema](ngay-21/1-task.md)
+- [Dataset 26 ca](ngay-21/2-dataset.csv) và [nhật ký tự rà/peer review](ngay-21/2-dataset-review.md)
+- [Rubric, quality bar và luật quyết định](ngay-21/3-rubric.md)
+- [Phân tích v1](ngay-21/4-analysis.md) và [so sánh, quyết định v2](ngay-21/5-decision.md)
+- [AI support log](ngay-21/AI_SUPPORT_LOG.md)
+- Prompt App: [v1](ngay-21/prompts/app-v1.md), [v2](ngay-21/prompts/app-v2.md); [prompt Judge](ngay-21/prompts/judge.md)
+- Kết quả có điểm: [v1](ket-qua/v1.csv), [v2](ket-qua/v2.csv); [Judge v1](ket-qua/judge-v1.csv), [Judge v2](ket-qua/judge-v2.csv); [ghi chú chấm điểm](ket-qua/README.md)
+
+Các output trong `v1.csv` và `v2.csv` là output chạy thật, kèm cột điểm. Cùng một model Gemini (Medium) được dùng cho hai phiên bản; thời điểm riêng của batch v1 A01–A08 không còn trong ghi chép. Dataset v1.1 bổ sung A25–A26 sau phép so sánh, nên hai ca này chưa được chạy và không nằm trong kết quả 24 ca.
+
+## Kiểm tra và nộp
+
+`py scripts/kiem_nop_bai.py` kiểm tra các file bắt buộc, dataset, thứ tự commit rubric/v1 và độ phủ ca giữa v1/v2. Theo hướng dẫn môn học, bước cuối là nộp URL repo này trong mục **Lab Submission** trên LMS.

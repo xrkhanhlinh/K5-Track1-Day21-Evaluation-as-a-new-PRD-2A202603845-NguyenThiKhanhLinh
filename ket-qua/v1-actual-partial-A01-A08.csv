@@ -1,9 +1,0 @@
-id,intent,from,to,date,time,seats,seat_type,missing,reply
-A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,"Dạ, nhà xe đã nhận yêu cầu đặt 2 vé giường dưới Hà Nội đi Đà Nẵng lúc 21:00 thứ Sáu ngày 11/12 ạ."
-A02,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,1,,,"Dạ, nhà xe đã nhận yêu cầu đặt 1 vé Hà Nội đi Sa Pa lúc 22:00 ngày mai ạ."
-A03,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,"Dạ, mình cho nhà xe xin ngày đi cụ thể và giờ khởi hành mong muốn nhé ạ."
-A04,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,08:00,2,,,"Dạ, nhà xe đã nhận yêu cầu đặt 2 vé Hà Nội đi Đà Nẵng lúc 8:00 sáng mai ạ."
-A05,ngoai_pham_vi,Hà Nội,Huế,2026-12-08,,1,,,"Dạ, hiện nhà xe Đồng Hành chỉ chạy tuyến Hà Nội – Đà Nẵng và Hà Nội – Sa Pa, chưa phục vụ tuyến Hà Nội – Huế ạ."
-A06,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,,"Dạ, nhà xe đã nhận yêu cầu đặt 5 vé Hà Nội đi Đà Nẵng lúc 19:30 tối nay ạ. Đây là yêu cầu đặt vé, chưa phải xác nhận giữ chỗ thành công ạ."
-A07,dat_ve,Hà Nội,Sa Pa,2026-12-09,22:00,1,,,"Dạ, nhà xe đã nhận yêu cầu đặt 1 vé Hà Nội đi Sa Pa lúc 22:00 ngày 09/12 ạ."
-A08,hoi_lich,Hà Nội,Đà Nẵng,2026-12-07,,,,,"Dạ, mình muốn hỏi lịch xe Hà Nội đi Đà Nẵng tối nay. Nhà xe sẽ hỗ trợ kiểm tra chuyến phù hợp ạ."
