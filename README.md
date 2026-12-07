@@ -86,13 +86,15 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Chưa cung cấp
+- Mã học viên: Chưa cung cấp
+- Bài đã chọn: A · Trợ lý đặt vé xe
+- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; chưa có Chat App chạy độc lập cho v1/v2
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: 4/24 ca đạt, 15 critical trong bảng dựng minh họa; chưa phải phép đo model độc lập.
+- Kết quả v2: 23/24 ca đạt, 0 critical trong bảng dựng minh họa; chưa phải phép đo model độc lập.
+- Quyết định theo bảng minh họa: Ship; kết luận phát hành thật cần chờ chạy mù v1/v2 và kiểm Judge độc lập.
+
+> **Tình trạng bài:** artifacts đã được soạn và tự kiểm bằng script. Kết quả trong `ket-qua/` được dựng minh họa theo prompt và ground truth, không giả làm output Chat App. Trước khi nộp như một phép đo thật, thay bằng kết quả chạy độc lập, hoàn tất chấm Judge với người khác, điền họ tên/mã học viên và làm soát chéo dataset với bạn học.
