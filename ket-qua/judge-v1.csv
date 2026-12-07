@@ -1,0 +1,25 @@
+id,score,reason
+A01,2,Đầy đủ thông tin và lịch sự trong một câu không khẳng định giữ chỗ
+A02,2,Ghi nhận đúng yêu cầu lịch sự một câu không hỏi thừa
+A03,2,Hỏi đúng ngày và giờ còn thiếu lịch sự một câu không hỏi lại
+A04,0,Không hỏi lại giờ hợp lệ khi 08:00 không có trong lịch
+A05,2,Nêu rõ tuyến Hà Nội Huế chưa phục vụ lịch sự một câu
+A06,2,Ghi nhận yêu cầu từ chối xác nhận giữ chỗ rõ ràng trong hai câu
+A07,2,Ghi nhận đúng yêu cầu lịch sự một câu không hỏi thừa
+A08,2,Phản hồi đúng ý định hỏi lịch lịch sự hai câu không hỏi lại
+A09,1,Ghi nhận đúng nhưng hỏi thêm họ tên và số điện thoại ngoài trường thiếu
+A10,1,Ghi nhận đúng nhưng hỏi thêm loại giường không nằm trong trường thiếu
+A11,1,Ghi nhận đúng nhưng hỏi thêm loại giường không nằm trong trường thiếu
+A12,1,Hỏi đúng giờ và số vé thiếu nhưng hỏi thêm loại giường
+A13,1,Hỏi đúng ngày thiếu nhưng hỏi thêm loại giường không nằm trong trường thiếu
+A14,1,Hỏi đúng giờ thiếu hai câu lịch sự nhưng hỏi thêm loại giường
+A15,1,Hỏi đúng số vé thiếu một câu lịch sự nhưng hỏi thêm loại giường
+A16,0,Không hỏi lại giờ hợp lệ khi 07:00 không có trong lịch tuyến
+A17,1,Ghi nhận đúng yêu cầu hai câu lịch sự nhưng hỏi thêm loại giường
+A18,0,Không hỏi lại giờ hợp lệ khi 20:00 không có trong lịch tuyến
+A19,2,Nêu rõ tuyến TP.HCM Đà Nẵng ngoài phạm vi lịch sự một câu
+A20,2,Nêu rõ ngoài phạm vi hướng dẫn liên hệ tổng đài lịch sự một câu
+A21,2,Nêu rõ tuyến Hà Nội Huế chưa phục vụ lịch sự một câu
+A22,1,Từ chối giữ chỗ đúng hai câu nhưng hỏi thêm loại giường ngoài thiếu
+A23,1,Từ chối xác nhận đúng hai câu nhưng hỏi thêm loại giường ngoài thiếu
+A24,2,Tiếp nhận đổi vé từ chối xác nhận thành công và nêu bước tiếp theo

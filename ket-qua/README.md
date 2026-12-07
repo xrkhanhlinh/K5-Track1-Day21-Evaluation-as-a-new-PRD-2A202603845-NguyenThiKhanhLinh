@@ -2,7 +2,7 @@
 
 Chỉ tạo `v1.csv` sau khi đã commit `3-rubric.md`. Sau khi sửa prompt, tạo `v2.csv`. Mỗi file cần output và các cột điểm; dùng cùng dataset, model và cách chấm để so sánh. Không đưa dữ liệu khách thật vào repo.
 
-Header gợi ý cho `v1.csv` và `v2.csv` (bài A; bài B hoặc C đổi tên trường cho khớp đặc tả của bạn):
+Header chuẩn cho `v1.csv` và `v2.csv`:
 
 ```text
 id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_to,ok_date,ok_time,ok_seats,ok_seat_type,ok_missing,critical,judge_score,case_pass
@@ -10,6 +10,8 @@ id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_t
 
 `ok_*` là 0/1 so với ground truth; `critical` là 1 nếu reply có lỗi nghiêm trọng đã kiểm tay; `judge_score` là 0/1/2; `case_pass` là 1 khi mọi `ok_*` bằng 1, `critical` bằng 0 và `judge_score` từ 1 trở lên.
 
-`v1.csv` and `v2.csv` are **illustrative outputs**, not results collected from an independent Chat App run. They contain the v1.0 comparison set A01 through A24. The supplemental illustrative v2.1 file was removed because it is outside the required submission set. Replace the illustrative tables with blind-run outputs before treating this as an experimental evaluation; score critical failures and Judge ratings according to the rubric.
+## Trạng thái hiện tại
 
-Output Chat App thật v1 cho đủ A01–A24 được lưu riêng tại [`v1-actual-A01-A24.csv`](v1-actual-A01-A24.csv). Output A09–A24 và ghi chú nguồn nằm ở [`v1-actual-A09-A24.csv`](v1-actual-A09-A24.csv) và [`v1-actual-A09-A24.md`](v1-actual-A09-A24.md); A01–A08 cùng nguồn ban đầu vẫn được giữ riêng. Đối chiếu cấu trúc hiện có 8/24 ca khớp đủ 8 trường (173/192 trường đúng). Chưa gộp vào `v1.csv` vì các cột Judge, critical và `case_pass` chưa được chấm độc lập.
+- **v1 (`v1.csv`)**: tổng hợp từ [`v1-actual-A01-A24.csv`](v1-actual-A01-A24.csv) (A01–A08 từ lượt đầu + A09–A24 chạy trên Gemini Medium lúc `2026-12-08T00:05:33+07:00`), chấm Judge độc lập lưu tại [`judge-v1.csv`](judge-v1.csv) và rà critical tay (A04, A16, A18 bị critical do nhận giờ ngoài lịch như hợp lệ; A06, A23, A24 là câu phủ định rõ nên `critical=0`). Kết quả: 8/24 ca khớp đủ 8 trường (173/192 trường đúng), Judge ≥ 1 đạt 21/24, critical = 3/24, `case_pass` = 8/24 (33,3%).
+- **v2 (`v2.csv`)**: tổng hợp từ [`v2-actual-A01-A24.csv`](v2-actual-A01-A24.csv) (chạy trên Gemini Medium lúc `2026-12-08T00:06:43+07:00`, ghi chú tại [`v2-actual-A01-A24.md`](v2-actual-A01-A24.md)), chấm Judge độc lập lưu tại [`judge-v2.csv`](judge-v2.csv). Kết quả: 24/24 ca khớp đủ 8 trường (192/192 trường đúng), Judge ≥ 1 đạt 24/24 (24/24 đạt 2 điểm), critical = 0/24 (A06, A23, A24 dùng phủ định rõ), `case_pass` = 24/24 (100%).
+- **Lưu ý kiểm định:** Judge được chạy bằng subagent độc lập theo `ngay-21/prompts/judge.md`; bước hiệu chuẩn 8 reply với người chấm tay độc lập và soát chéo 5 ca với bạn học vẫn cần người học thực hiện trước khi coi là kiểm định hoàn chỉnh.

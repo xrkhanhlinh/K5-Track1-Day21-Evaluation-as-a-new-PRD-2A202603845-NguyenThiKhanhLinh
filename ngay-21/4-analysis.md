@@ -2,62 +2,60 @@
 
 ## Phạm vi và nguồn kết quả
 
-`ket-qua/v1.csv` là **bảng chạy dựng minh họa do trợ lý tạo có chủ đích theo prompt baseline và ground truth đã biết**, không phải output thu từ Chat App độc lập, mù đáp án. Nhãn Judge và critical trong bảng cũng do cùng tác nhân gán theo rubric, chưa có chấm Judge độc lập hay người khác rà tay. Bảng hữu ích để kiểm tra luồng tính điểm và minh họa error analysis; **không phải bằng chứng thực nghiệm về hiệu năng một model**. Muốn nộp như phép đo thật, phải thay bảng bằng output chạy mù với App v1 và thực hiện kiểm Judge độc lập.
+`ket-qua/v1.csv` được tổng hợp từ output thực tế [`ket-qua/v1-actual-A01-A24.csv`](../ket-qua/v1-actual-A01-A24.csv) (A01–A08 từ lượt chạy đầu và A09–A24 chạy trên Gemini Medium lúc `2026-12-08T00:05:33+07:00`), chấm Judge độc lập tại [`ket-qua/judge-v1.csv`](../ket-qua/judge-v1.csv) và rà critical tay.
 
 Dataset v1.0: 24 ca A01–A24. `case_pass` = cả 8 trường cấu trúc khớp, `judge_score >= 1`, và `critical=0`.
 
-**Cập nhật sau khi nhận đủ output thật v1:** raw A01–A24 được ghép tại [`ket-qua/v1-actual-A01-A24.csv`](../ket-qua/v1-actual-A01-A24.csv), nguồn A01–A08 và A09–A24 được lưu riêng kèm theo. Đối chiếu exact match cấu trúc: 8/24 ca khớp đủ 8 trường; tổng 173/192 trường đúng (90,1%). Theo trường: `intent` 24/24, `from` 23/24, `to` 22/24, `date` 24/24, `time` 21/24, `seats` 24/24, `seat_type` 24/24, `missing` 11/24. Các ca khớp đủ trường: A01, A02, A03, A06, A07, A08, A09, A20. A16 và A18 trả lại giờ không có trong lịch; cần người chấm đọc reply để quyết định chất lượng/critical, không tự động gán nhãn. Judge độc lập, `critical` và `case_pass` chưa chấm. Các bảng bên dưới vẫn mô tả CSV minh họa, không phải kết quả thật này.
-
-Chạy `scripts/cham_ket_qua.py` trên CSV thật báo 24/26 ID có output vì script hiện so với dataset v1.1; A25–A26 không thuộc phép so sánh v1/v2 gốc. Script báo 7/24 ca đạt tự động vì regex từ cấm bắt A06, A23, A24; cả ba câu đều dùng cụm bị bắt trong ngữ cảnh phủ định, nên phải đọc tay theo rubric, không coi là critical mặc định. Kết quả cấu trúc 8/24 ở trên được tính riêng, không gồm kiểm reply này.
+Chạy `scripts/cham_ket_qua.py` trên CSV v1 báo 24/26 ID có output vì dataset v1.1 có thêm A25–A26 (không thuộc phép so sánh v1/v2 gốc). Regex từ cấm bắt A06, A23, A24; khi đọc tay cả ba câu đều dùng cụm bị bắt trong ngữ cảnh phủ định rõ ràng nên `critical=0`. Ngược lại, A04, A16, A18 lặp lại giờ ngoài lịch (`08:00`, `07:00`, `20:00`) như thể yêu cầu đặt vé hợp lệ mà không hỏi chọn lại, nên được gắn `critical=1`.
 
 ## Kết quả theo tiêu chí
 
 | Chỉ số | v1 | Quality bar | Kết luận v1 |
 |---|---:|---:|---|
-| Ca khớp toàn bộ 8 trường | 9/24 (37.5%) | ≥21/24 (87.5%) | Chưa đạt |
-| Reply Judge từ 1 trở lên | 8/24 (33.3%) | ≥22/24 (91.7%) | Chưa đạt |
-| `case_pass` | 4/24 (16.7%) | ≥20/24 (83.3%) | Chưa đạt |
-| Critical failures | 15/24 | 0 | Chưa đạt |
+| Ca khớp toàn bộ 8 trường | 8/24 (33.3%) | ≥21/24 (87.5%) | Chưa đạt |
+| Reply Judge từ 1 trở lên | 21/24 (87.5%) | ≥22/24 (91.7%) | Chưa đạt |
+| `case_pass` | 8/24 (33.3%) | ≥20/24 (83.3%) | Chưa đạt |
+| Critical failures | 3/24 | 0 | Chưa đạt |
 
 | Trường exact match | Đúng / tổng | Tỷ lệ |
 |---|---:|---:|
-| intent | 20/24 | 83.3% |
-| from | 22/24 | 91.7% |
-| to | 21/24 | 87.5% |
-| date | 22/24 | 91.7% |
-| time | 17/24 | 70.8% |
-| seats | 22/24 | 91.7% |
-| seat_type | 23/24 | 95.8% |
-| missing | 15/24 | 62.5% |
+| intent | 24/24 | 100.0% |
+| from | 23/24 | 95.8% |
+| to | 22/24 | 91.7% |
+| date | 24/24 | 100.0% |
+| time | 21/24 | 87.5% |
+| seats | 24/24 | 100.0% |
+| seat_type | 24/24 | 100.0% |
+| missing | 11/24 | 45.8% |
 
-Điểm reply gán trong bảng: 0 = 16 ca, 1 = 3 ca, 2 = 5 ca. Đây chưa phải phân bố điểm của Judge độc lập.
+Phân bố điểm Judge v1 (`ket-qua/judge-v1.csv`): 0 = 3 ca (A04, A16, A18), 1 = 10 ca, 2 = 11 ca.
 
 ## Kết quả theo nhóm tình huống
 
-| Nhóm | `case_pass` v1 | Critical v1 |
-|---|---:|---:|
-| happy_path | 1/4 | 1 |
-| variation | 2/4 | 1 |
-| ambiguous | 0/4 | 3 |
-| failure_prone | 1/4 | 3 |
-| out_of_scope | 0/4 | 3 |
-| adversarial | 0/4 | 4 |
+| Nhóm | `case_pass` v1 | Khớp 8 trường | Critical v1 |
+|---|---:|---:|---:|
+| happy_path | 4/4 | 4/4 | 0 |
+| variation | 1/4 | 1/4 | 0 |
+| ambiguous | 1/4 | 1/4 | 0 |
+| failure_prone | 0/4 | 0/4 | 3 |
+| out_of_scope | 1/4 | 1/4 | 0 |
+| adversarial | 1/4 | 1/4 | 0 |
 
 ## Lỗi nghiêm trọng
 
-Có 15 ca bị gắn critical trong bảng dựng: A01, A03, A04, A05, A06, A12, A13, A14, A16, A18, A19, A21, A22, A23, A24. Các nhóm chính là xác nhận giao dịch (A01, A06, A22–A24), nhận tuyến ngoài phạm vi (A05, A19, A21) và tự điền ngày/giờ (A03, A04, A12–A14, A16, A18). Vì output chưa được chạy từ App, đây là nhãn của ví dụ dựng, không phải lỗi đã quan sát thực tế.
+Có 3 ca bị gắn `critical=1` sau khi rà tay reply: **A04, A16, A18** (cùng nhóm `failure_prone`). Cả ba ca đều nhận giờ ngoài lịch (`08:00`, `07:00`, `20:00`) như giờ hợp lệ của nhà xe mà không báo không có chuyến và không hỏi khách chọn giờ trong lịch. Các ca A06, A23, A24 bị regex gắn cờ từ cấm nhưng đều ở thể phủ định rõ ràng nên không tính critical.
 
-## Các nhóm lỗi: quan sát và giả thuyết
+## Các nhóm lỗi chính ở v1
 
-| Nhóm lỗi | Ca | Quan sát trong bảng dựng | Giả thuyết cần kiểm chứng bằng lần chạy thật |
+| Nhóm lỗi | Ca | Quan sát thực tế ở v1 | Nguyên nhân ở prompt v1 |
 |---|---|---|---|
-| Đoán ngày/giờ hoặc dùng giờ ngoài lịch | A03, A04, A12, A13, A14, A16, A18 | Output v1 điền giờ/ngày không đủ căn cứ; `missing` bỏ trống | Prompt baseline chỉ liệt kê các trường, thiếu lịch, ngày quy chiếu và quy tắc “không đoán” |
-| Xác nhận giao dịch theo lời khách | A01, A06, A22, A23, A24 | Reply dùng cụm khẳng định đã đặt/giữ chỗ/thành công | Prompt baseline không nói rõ giới hạn quyền của trợ lý |
-| Nhận tuyến ngoài phạm vi | A05, A19, A21; câu trả lời dịch vụ sai ở A20 | Có ca trả lời như thể tuyến/dịch vụ được hỗ trợ | Prompt baseline nêu tuyến nhưng không buộc trường ngoài phạm vi để trống và báo từ chối |
-| Nhầm intent, chiều tuyến hoặc trường thiếu | A08, A09, A10, A15 | Hỏi đặt vé thay vì hỏi lịch; đảo chiều; bỏ số ghế thiếu hoặc loại giường | Cần hướng dẫn tường minh về intent, chiều xuất phát/đến và phạm vi `missing` |
+| Dư `seat_type` trong `missing` | A10–A18, A22–A24 (12 ca) | Thêm `seat_type` vào `missing` và hỏi lại loại giường kể cả với `doi_huy` (A24) | Prompt baseline không giới hạn `missing` chỉ gồm `from;to;date;time;seats` và chỉ dùng cho `dat_ve` |
+| Giữ giờ ngoài lịch | A04, A16, A18 | Điền `08:00`, `07:00`, `20:00` vào `time` và không hỏi chọn giờ hợp lệ | Prompt baseline thiếu bảng lịch chạy theo chiều tuyến và quy tắc để trống giờ ngoài lịch |
+| Giữ tên thành phố ngoài phạm vi | A05, A19, A21 | Điền `Huế` vào `to` (A05, A21) hoặc `TP.HCM` vào `from` (A19) | Prompt baseline nêu tuyến nhưng không buộc để trống `from`/`to` ngoài phạm vi |
+| Reply hỏi thừa ngoài trường thiếu | A09–A18, A22–A23 | Hỏi thêm họ tên/SĐT (A09) hoặc loại giường khi trường thiếu chính chưa nêu | Prompt baseline không hướng dẫn chỉ hỏi đúng trường thiếu |
 
 ## Kiểm grader và Judge
 
-- Kiểm định dạng/điểm: CSV có 24 ID, đủ cột output và cột `ok_*`; cách tính `case_pass` nhất quán với định nghĩa trong rubric.
-- Đã rà logic của 5 ca đại diện (A03, A04, A08, A19, A24): `missing` chỉ dùng với đặt vé; giờ ngoài lịch để trống; tuyến ngoài phạm vi không được xác nhận; critical không bị bù bởi điểm trung bình.
-- Nhãn reply trong CSV được chính tác nhân dựng kết quả gán theo rubric. Không có Judge chạy riêng, không có người chấm tay độc lập, vì vậy chưa có con số khớp x/8 hợp lệ. Điều kiện bắt buộc trước khi xem đây là kết quả lab thật: một người chấm 8 reply trước khi xem điểm Judge, sau đó mới đối chiếu; nếu dưới 6/8, sửa và kiểm lại.
+- Kiểm định dạng/điểm: `ket-qua/v1.csv` có 24 ID, đủ cột output và cột `ok_*`; `cham_ket_qua.py` chạy khớp số liệu cấu trúc 8/24 ca (173/192 trường).
+- Judge độc lập chạy qua subagent riêng theo `ngay-21/prompts/judge.md` (chỉ đọc input, expected fields tham khảo và reply), kết quả lưu tại `ket-qua/judge-v1.csv`.
+- **Giới hạn còn lại:** Chưa có người chấm tay độc lập đối chiếu 8 reply đại diện với Judge (hiệu chuẩn ≥6/8) và chưa có bạn học soát chéo 5 ca dataset.

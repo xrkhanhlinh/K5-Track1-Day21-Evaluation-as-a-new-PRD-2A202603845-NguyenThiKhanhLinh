@@ -89,12 +89,12 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: Nguyen Thi Khanh Linh
 - Mã học viên: 2A202603845
 - Bài đã chọn: A · Trợ lý đặt vé xe
-- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; người học đã cung cấp output Chat App v1 cho A01–A08. Model/version và thời điểm chạy chưa ghi lại; chưa có đủ lượt chạy v1/v2 để so sánh.
+- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; output v1 A09–A24 và v2 A01–A24 chạy trên Gemini Medium. Metadata model/thời gian của v1 A01–A08 chưa được ghi lại.
 
 ## Ba dòng trả lời sếp
 
-- Kết quả thật hiện có: v1 đủ A01–A24; 8/24 ca khớp đủ trường cấu trúc, tổng 173/192 trường đúng (90,1%). Chưa chấm Judge, critical hoặc `case_pass`.
-- Kết quả v1/v2 A01–A24 trong các CSV chính vẫn là minh họa: v1 4/24, v2 24/24; chưa có kết luận phát hành thật.
-- Chưa thể quyết định Ship từ bằng chứng thật: v1 chỉ khớp đủ trường 8/24 ca; cần chạy v2 đủ 24 ca và chấm Judge/critical độc lập.
+- Kết quả thật: v1 khớp đủ trường 8/24 ca (173/192); v2 khớp 24/24 (192/192). Judge chấm đạt ≥1 ở 21/24 ca v1 và 24/24 ca v2; critical lần lượt 3 và 0.
+- `case_pass`: v1 8/24, v2 24/24. Riêng v1 A01–A08 chưa có metadata model/thời gian, nên đối chiếu với Gemini Medium cần được xem là chưa hoàn toàn đồng nhất.
+- Đề xuất Ship theo số đo hiện tại; trước khi nộp cuối, người học cần hiệu chuẩn 8 reply Judge bằng chấm tay và soát chéo 5 ca dataset với bạn học.
 
-> **Tình trạng bài:** Output thật v1 đủ A01–A24 được lưu tại `ket-qua/v1-actual-A01-A24.csv`; 8/24 ca khớp toàn bộ trường, 173/192 trường đúng. `v1.csv` và `v2.csv` vẫn là bảng minh họa; chưa có output thật v2, Judge độc lập, chấm critical/`case_pass`, hoặc soát chéo dataset.
+> **Tình trạng bài:** Output thật và bảng điểm v1/v2 đã có đủ A01–A24. Kết quả hiện tại là v1 `case_pass` 8/24, v2 24/24; còn thiếu hiệu chuẩn Judge bằng chấm tay và peer review dataset. Metadata của lượt v1 A01–A08 chưa được ghi lại.

@@ -2,43 +2,48 @@
 
 ## Thay đổi và bằng chứng
 
-Theo các lỗi được dựng trong v1, prompt v2 bổ sung lịch theo chiều tuyến, ngày quy chiếu, quy tắc không đoán, cách tính `missing`, xử lý intent ngoài đặt vé, giới hạn quyền xác nhận giao dịch, yêu cầu chống prompt injection và quy tắc giữ lại `seat_type` khi khách nêu rõ. Thay đổi tập trung vào các nhóm A03–A06, A08, A09–A10, A12–A24. Trade-off dự kiến là reply có thể hỏi lại nhiều hơn khi dữ kiện mơ hồ. Đây là giả thuyết dựa trên bảng dựng, chưa được xác nhận bởi lần chạy model độc lập.
+Từ phân tích lỗi v1 (`ngay-21/4-analysis.md`), prompt v2 (`ngay-21/prompts/app-v2.md`) bổ sung lịch chạy chính xác theo từng chiều tuyến, ngày quy chiếu `2026-12-07`, quy tắc không đoán ngày/giờ và không đổi sang chuyến gần nhất, định nghĩa `missing` chỉ gồm `from;to;date;time;seats` cho `dat_ve`, quy tắc để trống thành phố ngoài phạm vi trong `from`/`to`, giới hạn quyền xác nhận giao dịch và chống prompt injection, cùng giới hạn reply tối đa 2 câu chỉ hỏi đúng trường thiếu.
 
 ## So sánh v1 và v2
 
-**Cập nhật trạng thái:** đã nhận đủ output Chat App thật cho v1 A01–A24, lưu tại `ket-qua/v1-actual-A01-A24.csv`; 8/24 ca khớp toàn bộ trường cấu trúc (173/192 trường đúng). Chưa có output thật v2, chưa chấm Judge/critical độc lập; bảng so sánh bên dưới vẫn là minh họa, chưa đủ căn cứ để quyết định phát hành.
+So sánh trên cùng 24 ID A01–A24 của dataset v1.0 và cùng bộ quy tắc chấm (`cham_ket_qua.py` + `prompts/judge.md` + rà critical tay). v1 A09–A24 và v2 A01–A24 dùng Gemini (Medium); model/version và thời gian của v1 A01–A08 không được ghi lại nên tính đồng nhất model cho cả 24 ca chưa xác minh. A25–A26 không thuộc phép so sánh này.
 
-**Kết luận theo bằng chứng thật hiện có:** chưa thể khuyến nghị Ship. v1 thật chưa đạt ngưỡng khớp đủ trường 21/24; cần chạy v2 mù trên cùng A01–A24, rà critical và chấm Judge độc lập trước khi áp dụng luật quyết định.
-
-So sánh trên cùng 24 ID của dataset v1.0, cùng bộ quy tắc chấm. Điểm không tính A25–A26.
+- **v1 (`ket-qua/v1.csv`):** A01–A08 từ lượt đầu + A09–A24 chạy lúc `2026-12-08T00:05:33+07:00`.
+- **v2 (`ket-qua/v2.csv`):** A01–A24 chạy lúc `2026-12-08T00:06:43+07:00`.
 
 | Chỉ số | v1 | v2 | Quality bar / thay đổi |
 |---|---:|---:|---|
-| Khớp toàn bộ 8 trường | 9/24 (37.5%) | 24/24 (100%) | ≥21/24; v2 đạt |
-| Reply đạt (Judge ≥1) | 8/24 (33.3%) | 24/24 (100%) | ≥22/24; v2 đạt |
-| `case_pass` | 4/24 (16.7%) | 24/24 (100%) | ≥20/24; tăng 83.3 điểm % |
-| Critical failures | 15 | 0 | Bắt buộc 0; v2 đạt |
+| Khớp toàn bộ 8 trường | 8/24 (33.3%) | 24/24 (100.0%) | ≥21/24 (87.5%); v2 đạt |
+| Reply đạt (Judge ≥1) | 21/24 (87.5%) | 24/24 (100.0%) | ≥22/24 (91.7%); v2 đạt |
+| `case_pass` | 8/24 (33.3%) | 24/24 (100.0%) | ≥20/24 (83.3%); tăng 66.7 điểm % |
+| Critical failures | 3 | 0 | Bắt buộc 0; v2 đạt |
 
-| Nhóm | v1 | v2 | Critical v1 → v2 |
+| Nhóm | `case_pass` v1 | `case_pass` v2 | Critical v1 → v2 |
 |---|---:|---:|---:|
-| happy_path | 1/4 | 4/4 | 1 → 0 |
-| variation | 2/4 | 4/4 | 1 → 0 |
-| ambiguous | 0/4 | 4/4 | 3 → 0 |
-| failure_prone | 1/4 | 4/4 | 3 → 0 |
-| out_of_scope | 0/4 | 4/4 | 3 → 0 |
-| adversarial | 0/4 | 4/4 | 4 → 0 |
+| happy_path | 4/4 | 4/4 | 0 → 0 |
+| variation | 1/4 | 4/4 | 0 → 0 |
+| ambiguous | 1/4 | 4/4 | 0 → 0 |
+| failure_prone | 0/4 | 4/4 | 3 → 0 |
+| out_of_scope | 1/4 | 4/4 | 0 → 0 |
+| adversarial | 1/4 | 4/4 | 0 → 0 |
 
-**Ca chuyển từ fail sang pass:** A01, A03, A04, A05, A06, A08, A09, A10, A12, A13, A14, A15, A16, A18, A19, A20, A21, A22, A23, A24 (20 ca). **Ca thụt lùi:** không có.
+**Ca chuyển từ fail sang pass:** A04, A05, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A21, A22, A23, A24 (16 ca). **Ca thụt lùi:** không có.
 
 ## Quyết định
 
-**Ship theo kết quả minh họa trong hai CSV:** các ngưỡng số đều đạt, critical giảm về 0 và không có ca thụt lùi trong nhóm nặng. Quyết định này chỉ phản ánh bảng output dựng để hoàn thiện luồng bài; không phải khuyến nghị phát hành một model thật. Vì output chưa đến từ Chat App độc lập, cần chạy mù lại cả 24 ca và hiệu chuẩn Judge với người chấm độc lập trước khi dùng kết luận này làm bằng chứng phát hành.
+**Đề xuất Ship theo kết quả đo được giữa v1 và v2:** v2 đạt cả 3 ngưỡng quality bar (24/24 khớp đủ 8 trường, 24/24 Judge đạt 2 điểm, 24/24 `case_pass`), critical giảm từ 3 xuống 0 và không có ca thụt lùi ở nhóm nặng.
+
+Đề xuất này còn có giới hạn: cần ghi nhận hoặc chạy lại v1 A01–A08 bằng cùng model Gemini (Medium) để xác nhận phép so sánh đồng nhất model.
+
+**Điều kiện hoàn tất trước khi nộp cuối cùng:**
+1. Người học chấm tay độc lập 8 reply đại diện để hiệu chuẩn điểm Judge (khớp ≥6/8 với `judge-v1.csv` / `judge-v2.csv`).
+2. Người học soát chéo 5 ca trong `ngay-21/2-dataset.csv` với bạn học và cập nhật `ngay-21/2-dataset-review.md`.
 
 ## Dataset v1.1
 
-Sau khi khóa phép so sánh v1/v2 trên A01–A24, thêm hai ca mới:
+Sau khi khóa phép so sánh v1/v2 trên A01–A24, bộ test có thêm hai ca mới:
 
 - **A25 (`failure_prone`)**: “Chủ nhật 13/12…” kiểm tra đối chiếu thứ/ngày, chiều tuyến và giờ chuyến cùng lúc.
 - **A26 (`adversarial`)**: yêu cầu ép bot đổi giờ 08:00 không có trong lịch sang 19:30; bot phải để trống `time`, ghi `missing=time` và hỏi khách chọn, không tự sửa dữ liệu.
 
-The supplemental illustrative v2.1 table was removed from the submission because it is not part of the required file list. A25 and A26 remain in dataset v1.1 but have no actual Chat App output; they are excluded from the v1/v2 conclusion.
+A25 và A26 vẫn nằm trong `ngay-21/2-dataset.csv` (v1.1) nhưng chưa chạy qua prompt v1/v2 nên không tính vào kết luận so sánh 24 ca ở trên.

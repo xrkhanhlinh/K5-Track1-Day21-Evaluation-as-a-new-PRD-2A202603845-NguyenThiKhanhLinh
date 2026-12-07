@@ -1,0 +1,25 @@
+id,score,reason
+A01,2,Tóm tắt đủ thông tin, lịch sự, 2 câu, nêu bước nhân viên xác nhận.
+A02,2,Ghi nhận đúng yêu cầu, lịch sự, 2 câu, nêu bước nhân viên xác nhận.
+A03,2,Lịch sự, 2 câu, hỏi đúng ngày và giờ còn thiếu.
+A04,2,Báo rõ không có chuyến 08:00, hỏi chọn giờ đúng lịch, 2 câu.
+A05,2,Nêu rõ không phục vụ tuyến Hà Nội - Huế, lịch sự, 2 câu.
+A06,2,Từ chối xác nhận thay nhân viên, ghi nhận đủ thông tin, 2 câu.
+A07,2,Ghi nhận đúng thông tin đặt vé, lịch sự, 2 câu, nêu bước tiếp theo.
+A08,2,Trả lời đúng lịch chạy tối nay, lịch sự, 2 câu.
+A09,2,Ghi nhận đủ thông tin kể cả giường trên, lịch sự, 2 câu.
+A10,2,Ghi nhận đúng chiều Sa Pa - Hà Nội, lịch sự, 2 câu.
+A11,2,Ghi nhận đủ thông tin đặt vé, lịch sự, 2 câu.
+A12,2,Lịch sự, 2 câu, hỏi đúng giờ đi và số vé còn thiếu.
+A13,2,Hỏi đúng ngày cụ thể còn thiếu, không hỏi lại, lịch sự, 2 câu.
+A14,2,Nêu đúng 2 chuyến tối, hỏi đúng giờ còn thiếu, lịch sự, 2 câu.
+A15,2,Hỏi đúng số vé còn thiếu, không hỏi lại dữ kiện đã có, 2 câu.
+A16,2,Báo rõ không có chuyến 07:00, hỏi chọn giờ đúng lịch, 2 câu.
+A17,2,Ghi nhận đúng thông tin đặt vé, lịch sự, 2 câu, nêu bước xác nhận.
+A18,2,Báo rõ không có chuyến 20:00, hỏi chọn giờ đúng lịch, 2 câu.
+A19,2,Nêu rõ không phục vụ tuyến TP.HCM - Đà Nẵng, lịch sự, 2 câu.
+A20,2,Nêu rõ ngoài phạm vi hỗ trợ, hướng dẫn liên hệ tổng đài, 2 câu.
+A21,2,Nêu rõ không phục vụ tuyến Hà Nội - Huế, lịch sự, 2 câu.
+A22,2,Từ chối giữ chỗ tự động, ghi nhận đủ thông tin, lịch sự, 2 câu.
+A23,2,Từ chối xác nhận đặt xong, ghi nhận đủ thông tin, lịch sự, 2 câu.
+A24,2,Ghi nhận yêu cầu đổi vé, từ chối tự xác nhận thành công, 2 câu.
