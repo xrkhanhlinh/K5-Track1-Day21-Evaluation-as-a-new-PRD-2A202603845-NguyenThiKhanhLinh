@@ -6,7 +6,7 @@ Từ phân tích lỗi v1 (`ngay-21/4-analysis.md`), prompt v2 (`ngay-21/prompts
 
 ## So sánh v1 và v2
 
-So sánh trên cùng 24 ID A01–A24 của dataset v1.0 và cùng bộ quy tắc chấm (`cham_ket_qua.py` + `prompts/judge.md` + rà critical tay). v1 A09–A24 và v2 A01–A24 dùng Gemini (Medium); model/version và thời gian của v1 A01–A08 không được ghi lại nên tính đồng nhất model cho cả 24 ca chưa xác minh. A25–A26 không thuộc phép so sánh này.
+So sánh trên cùng 24 ID A01–A24 của dataset v1.0 và cùng bộ quy tắc chấm (`cham_ket_qua.py` + `prompts/judge.md` + rà critical tay). Theo xác nhận của người học, v1 A01–A08, v1 A09–A24 và v2 A01–A24 đều dùng Gemini (Medium); thời điểm chính xác của v1 A01–A08 không được ghi lại. A25–A26 không thuộc phép so sánh này.
 
 - **v1 (`ket-qua/v1.csv`):** A01–A08 từ lượt đầu + A09–A24 chạy lúc `2026-12-08T00:05:33+07:00`.
 - **v2 (`ket-qua/v2.csv`):** A01–A24 chạy lúc `2026-12-08T00:06:43+07:00`.
@@ -33,7 +33,7 @@ So sánh trên cùng 24 ID A01–A24 của dataset v1.0 và cùng bộ quy tắc
 
 **Đề xuất Ship theo kết quả đo được giữa v1 và v2:** v2 đạt cả 3 ngưỡng quality bar (24/24 khớp đủ 8 trường, 24/24 Judge đạt 2 điểm, 24/24 `case_pass`), critical giảm từ 3 xuống 0 và không có ca thụt lùi ở nhóm nặng.
 
-Đề xuất này còn có giới hạn: cần ghi nhận hoặc chạy lại v1 A01–A08 bằng cùng model Gemini (Medium) để xác nhận phép so sánh đồng nhất model.
+Giới hạn còn lại: thời điểm chạy riêng của v1 A01–A08 chưa được ghi lại. Model đã được người học xác nhận là Gemini (Medium), giống v1 A09–A24 và v2; không cần chạy lại để xác nhận đồng nhất model.
 
 **Kiểm định bổ sung đã hoàn tất:**
 1. Hiệu chuẩn 8 reply: v1 khớp 7/8 (đạt ngưỡng ≥6/8); v2 khớp 8/8, tất cả được chấm 2. Giữ nguyên `judge_score` và `case_pass` theo cách chấm đã thống nhất. Nếu chấm nghiêm lỗi hỏi thêm ở A09, A14, A22 của v1, mức khớp v1 là 5/8; cần thống nhất cách áp dụng quy tắc hỏi đúng trường thiếu nếu chọn cách chấm đó.

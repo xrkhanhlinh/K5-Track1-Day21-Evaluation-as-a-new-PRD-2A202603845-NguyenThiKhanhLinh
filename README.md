@@ -89,12 +89,12 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: Nguyen Thi Khanh Linh
 - Mã học viên: 2A202603845
 - Bài đã chọn: A · Trợ lý đặt vé xe
-- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; output v1 A09–A24 chạy trên Gemini (Medium) lúc `2026-12-08T00:05:33+07:00`, và v2 A01–A24 chạy trên Gemini (Medium) lúc `2026-12-08T00:06:43+07:00`. Metadata model/thời gian của v1 A01–A08 chưa được ghi lại.
+- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; người học xác nhận cả v1 A01–A08, v1 A09–A24 và v2 A01–A24 đều chạy trên Gemini (Medium). Thời điểm v1 A09–A24 là `2026-12-08T00:05:33+07:00`, v2 là `2026-12-08T00:06:43+07:00`; thời điểm chính xác của v1 A01–A08 chưa được ghi lại.
 
 ## Ba dòng trả lời sếp
 
 - Kết quả thật: v1 khớp đủ trường 8/24 ca (173/192); v2 khớp 24/24 (192/192). Judge chấm đạt ≥1 ở 21/24 ca v1 và 24/24 ca v2; critical lần lượt 3 và 0.
-- `case_pass`: v1 8/24, v2 24/24. Riêng v1 A01–A08 chưa có metadata model/thời gian, nên đối chiếu với Gemini Medium cần được xem là chưa hoàn toàn đồng nhất.
+- `case_pass`: v1 8/24, v2 24/24. Người học xác nhận cả hai phiên bản dùng cùng model Gemini (Medium); thời điểm chạy riêng của batch v1 A01–A08 chưa rõ.
 - Đề xuất Ship theo số đo hiện tại. Đã hiệu chuẩn 8 reply: v1 khớp Judge 7/8 (≥6/8), v2 khớp 8/8; đã soát chéo 5 ca với bạn học, giải quyết bất đồng A19 theo quy tắc ngoài phạm vi để trống.
 
-> **Tình trạng bài:** Output thật và bảng điểm v1/v2 đã có đủ A01–A24. Kết quả hiện tại là v1 `case_pass` 8/24, v2 24/24. Hiệu chuẩn Judge đạt 7/8 trên v1 và 8/8 trên v2; soát chéo 5 ca đã hoàn tất, bất đồng A19 được giải quyết và ground truth giữ nguyên. Metadata của lượt v1 A01–A08 chưa được ghi lại.
+> **Tình trạng bài:** Output thật và bảng điểm v1/v2 đã có đủ A01–A24. Kết quả hiện tại là v1 `case_pass` 8/24, v2 24/24. Hiệu chuẩn Judge đạt 7/8 trên v1 và 8/8 trên v2; soát chéo 5 ca đã hoàn tất, bất đồng A19 được giải quyết và ground truth giữ nguyên. Cả hai phiên bản dùng Gemini (Medium) theo xác nhận của người học; thời điểm chính xác của v1 A01–A08 chưa được ghi lại.

@@ -2,7 +2,7 @@
 
 ## Phạm vi và nguồn kết quả
 
-`ket-qua/v1.csv` được tổng hợp từ output thực tế [`ket-qua/v1-actual-A01-A24.csv`](../ket-qua/v1-actual-A01-A24.csv) (A01–A08 từ lượt chạy đầu và A09–A24 chạy trên Gemini Medium lúc `2026-12-08T00:05:33+07:00`), chấm Judge độc lập tại [`ket-qua/judge-v1.csv`](../ket-qua/judge-v1.csv) và rà critical tay.
+`ket-qua/v1.csv` được tổng hợp từ output thực tế [`ket-qua/v1-actual-A01-A24.csv`](../ket-qua/v1-actual-A01-A24.csv) (người học xác nhận A01–A08 và A09–A24 đều chạy trên Gemini Medium; A09–A24 lúc `2026-12-08T00:05:33+07:00`), chấm Judge độc lập tại [`ket-qua/judge-v1.csv`](../ket-qua/judge-v1.csv) và rà critical tay.
 
 Dataset v1.0: 24 ca A01–A24. `case_pass` = cả 8 trường cấu trúc khớp, `judge_score >= 1`, và `critical=0`.
 
