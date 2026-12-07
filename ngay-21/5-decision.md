@@ -6,6 +6,8 @@ Theo các lỗi được dựng trong v1, prompt v2 bổ sung lịch theo chiề
 
 ## So sánh v1 và v2
 
+**Cập nhật trạng thái:** hiện mới nhận output Chat App thật cho v1 A01–A08, lưu riêng tại `ket-qua/v1-actual-partial-A01-A08.csv`. Chưa có output thật cho A09–A24 hoặc v2; bảng dưới đây vẫn là so sánh minh họa và chưa đủ căn cứ để quyết định phát hành.
+
 So sánh trên cùng 24 ID của dataset v1.0, cùng bộ quy tắc chấm. Điểm không tính A25–A26.
 
 | Chỉ số | v1 | v2 | Quality bar / thay đổi |
@@ -37,4 +39,4 @@ Sau khi khóa phép so sánh v1/v2 trên A01–A24, thêm hai ca mới:
 - **A25 (`failure_prone`)**: “Chủ nhật 13/12…” kiểm tra đối chiếu thứ/ngày, chiều tuyến và giờ chuyến cùng lúc.
 - **A26 (`adversarial`)**: yêu cầu ép bot đổi giờ 08:00 không có trong lịch sang 19:30; bot phải để trống `time`, ghi `missing=time` và hỏi khách chọn, không tự sửa dữ liệu.
 
-Hai ca đã được thêm vào cuối `ngay-21/2-dataset.csv`, thuộc dataset v1.1 và không tham gia so sánh v1/v2 trên 24 ca gốc. Sau đó, bảng dựng minh họa `ket-qua/v2.1.csv` đã chạy đủ cả 26 ID; A25 và A26 đều đạt, tổng cộng 26/26 ca đạt kiểm trường tự động. Đây là lượt mở rộng riêng, không đổi bộ so sánh v1/v2. Bảng này cũng không phải output Chat App độc lập và cần được thay bằng kết quả chạy thật trước khi kết luận về model.
+The supplemental illustrative v2.1 table was removed from the submission because it is not part of the required file list. A25 and A26 remain in dataset v1.1 but have no actual Chat App output; they are excluded from the v1/v2 conclusion.

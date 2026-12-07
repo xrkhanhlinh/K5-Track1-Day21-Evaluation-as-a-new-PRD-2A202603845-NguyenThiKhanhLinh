@@ -6,6 +6,8 @@
 
 Dataset v1.0: 24 ca A01–A24. `case_pass` = cả 8 trường cấu trúc khớp, `judge_score >= 1`, và `critical=0`.
 
+**Cập nhật sau khi nhận output thật một phần:** người học cung cấp phản hồi Chat App cho A01–A08; bản raw lưu tại [`ket-qua/v1-actual-partial-A01-A08.csv`](../ket-qua/v1-actual-partial-A01-A08.csv). Đối chiếu cấu trúc sơ bộ: 6/8 ca khớp đủ trường (61/64 trường); A04 sai `time` và `missing`, A05 điền `to=Huế` dù reply từ chối tuyến. Chưa chấm Judge độc lập hoặc chốt `critical`/`case_pass`. Các bảng phân tích bên dưới vẫn mô tả CSV minh họa, không mô tả output thật một phần này.
+
 ## Kết quả theo tiêu chí
 
 | Chỉ số | v1 | Quality bar | Kết luận v1 |

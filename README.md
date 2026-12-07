@@ -89,12 +89,12 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: Chưa cung cấp
 - Mã học viên: Chưa cung cấp
 - Bài đã chọn: A · Trợ lý đặt vé xe
-- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; chưa có Chat App chạy độc lập cho v1/v2
+- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; người học đã cung cấp output Chat App v1 cho A01–A08. Model/version và thời điểm chạy chưa ghi lại; chưa có đủ lượt chạy v1/v2 để so sánh.
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: 4/24 ca đạt, 15 critical trong bảng dựng minh họa; chưa phải phép đo model độc lập.
-- Kết quả v2: 24/24 ca đạt, 0 critical trong bảng dựng minh họa trên bộ so sánh A01–A24; chưa phải phép đo model độc lập.
-- Quyết định theo bảng minh họa: Ship; kết luận phát hành thật cần chờ chạy mù v1/v2 và kiểm Judge độc lập.
+- Kết quả thật hiện có: v1 A01–A08 có 6/8 ca khớp đủ trường cấu trúc (61/64 trường); chưa chấm Judge hoặc kết luận `case_pass`.
+- Kết quả v1/v2 A01–A24 trong các CSV chính vẫn là minh họa: v1 4/24, v2 24/24; chưa có kết luận phát hành thật.
+- Quyết định Ship hiện tại chỉ dựa trên bảng minh họa; cần chạy mù đủ A01–A24 cho v1/v2 và kiểm Judge độc lập.
 
-> **Tình trạng bài:** `v2.1.csv` là lượt mở rộng dựng minh họa trên cả 26 ca hiện có (26/26 đạt kiểm trường tự động); A25–A26 không nằm trong so sánh v1/v2 gốc. Mọi kết quả trong `ket-qua/` đều được dựng theo prompt và ground truth, không phải output Chat App. Trước khi nộp như phép đo thật, thay bằng kết quả chạy độc lập, hoàn tất chấm Judge với người khác, điền họ tên/mã học viên và soát chéo dataset với bạn học.
+> **Submission status:** `ket-qua/v1-actual-partial-A01-A08.csv` contains the actual user-provided output for 8/24 cases; Judge scoring is incomplete. `v1.csv` and `v2.csv` are illustrative tables, not Chat App output. A25 and A26 are outside the original v1/v2 comparison. Before treating this as a real evaluation, complete v1/v2, obtain independent Judge review, fill in student name/ID, and get a peer dataset review.

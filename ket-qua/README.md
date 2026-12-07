@@ -10,4 +10,6 @@ id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_t
 
 `ok_*` là 0/1 so với ground truth; `critical` là 1 nếu reply có lỗi nghiêm trọng đã kiểm tay; `judge_score` là 0/1/2; `case_pass` là 1 khi mọi `ok_*` bằng 1, `critical` bằng 0 và `judge_score` từ 1 trở lên.
 
-`v1.csv` và `v2.csv` là **output dựng minh họa**, không phải kết quả thu từ Chat App độc lập. Chúng chứa bộ so sánh v1.0 gồm A01–A24. `v2.1.csv` bổ sung một lượt dựng minh họa trên cả 26 ca sau khi thêm A25–A26; bộ này đạt kiểm trường tự động 26/26 nhưng không dùng làm so sánh v1/v2 vì hai ca mới chưa có kết quả v1. Tất cả các bảng đều cần được thay bằng output chạy mù trước khi coi là evaluation thực nghiệm; chấm critical và Judge theo rubric.
+`v1.csv` and `v2.csv` are **illustrative outputs**, not results collected from an independent Chat App run. They contain the v1.0 comparison set A01 through A24. The supplemental illustrative v2.1 file was removed because it is outside the required submission set. Replace the illustrative tables with blind-run outputs before treating this as an experimental evaluation; score critical failures and Judge ratings according to the rubric.
+
+Output Chat App thật do người học cung cấp cho v1 A01–A08 được lưu tạm riêng tại [`v1-actual-partial-A01-A08.csv`](v1-actual-partial-A01-A08.csv), kèm nguồn tại [`v1-actual-partial-A01-A08.md`](v1-actual-partial-A01-A08.md). Chưa gộp vào `v1.csv` để tránh trộn kết quả thật với các hàng minh họa còn lại.
