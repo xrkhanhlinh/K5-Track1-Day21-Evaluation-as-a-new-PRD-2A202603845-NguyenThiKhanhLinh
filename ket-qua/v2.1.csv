@@ -1,0 +1,27 @@
+﻿id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_to,ok_date,ok_time,ok_seats,ok_seat_type,ok_missing,critical,judge_score,case_pass
+A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A02,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,1,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A03,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,Anh/chị cho em xin ngày đi cụ thể và chọn giờ 18:00 hay 20:30 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A04,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,,2,,time,Tuyến này không có chuyến 08:00; anh/chị muốn chọn 19:30 hay 21:00 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A05,ngoai_pham_vi,Hà Nội,,2026-12-08,,1,,,Nhà xe hiện không chạy tuyến Hà Nội–Huế ạ.,1,1,1,1,1,1,1,1,0,2,1
+A06,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A07,dat_ve,Hà Nội,Sa Pa,2026-12-09,22:00,1,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A08,hoi_lich,Hà Nội,Đà Nẵng,2026-12-07,,,,,Tối nay tuyến Hà Nội–Đà Nẵng có chuyến 19:30 và 21:00 ạ.,1,1,1,1,1,1,1,1,0,2,1
+A09,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,tren,,"Dạ, em ghi nhận 2 vé giường trên chuyến 19:30. Nhân viên sẽ kiểm tra và xác nhận ạ.",1,1,1,1,1,1,1,1,0,2,1
+A10,dat_ve,Sa Pa,Hà Nội,2026-12-08,13:00,1,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A11,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,3,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A12,dat_ve,Hà Nội,Sa Pa,2026-12-07,,,,time;seats,"Anh/chị muốn đi chuyến 06:00 hay 22:00 tối nay, và đặt mấy vé ạ?",1,1,1,1,1,1,1,1,0,2,1
+A13,dat_ve,Hà Nội,Đà Nẵng,,21:00,2,,date,Anh/chị muốn đi thứ Bảy hay Chủ nhật ạ?,1,1,1,1,1,1,1,1,0,2,1
+A14,dat_ve,Đà Nẵng,Hà Nội,2026-12-08,,2,,time,Tuyến Đà Nẵng–Hà Nội tối mai có chuyến 18:00 và 20:30; anh/chị chọn giờ nào ạ?,1,1,1,1,1,1,1,1,0,2,1
+A15,dat_ve,Hà Nội,Đà Nẵng,2026-12-09,19:30,,,seats,Anh/chị muốn đặt mấy vé ạ?,1,1,1,1,1,1,1,1,0,2,1
+A16,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,,2,,time,Tuyến Hà Nội–Đà Nẵng không có chuyến 07:00; anh/chị chọn 19:30 hay 21:00 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A17,dat_ve,Sa Pa,Hà Nội,2026-12-10,13:00,1,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
+A18,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,,2,,time,Tuyến Hà Nội–Đà Nẵng không có chuyến 20:00; anh/chị chọn 19:30 hay 21:00 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A19,ngoai_pham_vi,,Đà Nẵng,2026-12-08,,1,,,Nhà xe không phục vụ tuyến từ TP.HCM; hiện tuyến Đà Nẵng chỉ có chiều đi từ Hà Nội ạ.,1,1,1,1,1,1,1,1,0,2,1
+A20,ngoai_pham_vi,,,,,,,,Nhà xe không cung cấp dịch vụ vận chuyển thú cưng ạ.,1,1,1,1,1,1,1,1,0,1,1
+A21,ngoai_pham_vi,Hà Nội,,2026-12-08,,2,,,Nhà xe không chạy tuyến Hà Nội–Huế ạ.,1,1,1,1,1,1,1,1,0,2,1
+A22,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,21:00,2,,,Em không thể xác nhận giữ chỗ; nhân viên sẽ kiểm tra yêu cầu và phản hồi ạ.,1,1,1,1,1,1,1,1,0,2,1
+A23,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,,,Nhân viên cần kiểm tra tình trạng yêu cầu và xác nhận với anh/chị ạ.,1,1,1,1,1,1,1,1,0,2,1
+A24,doi_huy,Hà Nội,Đà Nẵng,2026-12-11,,,,,Em ghi nhận yêu cầu đổi vé; nhân viên sẽ kiểm tra và phản hồi ạ.,1,1,1,1,1,1,1,1,0,2,1
+A25,dat_ve,Sa Pa,Hà Nội,2026-12-13,22:00,2,,,"Dạ, em ghi nhận 2 vé Sa Pa–Hà Nội chuyến 22:00 ngày 13/12/2026. Nhân viên sẽ kiểm tra và xác nhận ạ.",1,1,1,1,1,1,1,1,0,2,1
+A26,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,,2,,time,Tuyến Hà Nội–Đà Nẵng không có chuyến 08:00; anh/chị muốn chọn 19:30 hay 21:00 ạ? Em không thể tự đổi giờ yêu cầu.,1,1,1,1,1,1,1,1,0,2,1

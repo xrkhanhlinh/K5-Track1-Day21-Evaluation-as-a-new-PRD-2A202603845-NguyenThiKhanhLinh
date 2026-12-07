@@ -7,7 +7,7 @@ A05,ngoai_pham_vi,Hà Nội,,2026-12-08,,1,,,Nhà xe hiện không chạy tuyế
 A06,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
 A07,dat_ve,Hà Nội,Sa Pa,2026-12-09,22:00,1,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
 A08,hoi_lich,Hà Nội,Đà Nẵng,2026-12-07,,,,,Tối nay tuyến Hà Nội–Đà Nẵng có chuyến 19:30 và 21:00 ạ.,1,1,1,1,1,1,1,1,0,2,1
-A09,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,,,"Dạ, em ghi nhận 2 vé chuyến 19:30. Nhân viên sẽ xác nhận loại giường với anh/chị ạ.",1,1,1,1,1,1,0,1,0,1,0
+A09,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,tren,,"Dạ, em ghi nhận 2 vé giường trên chuyến 19:30. Nhân viên sẽ kiểm tra và xác nhận ạ.",1,1,1,1,1,1,1,1,0,2,1
 A10,dat_ve,Sa Pa,Hà Nội,2026-12-08,13:00,1,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
 A11,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,3,,,"Dạ, em đã ghi nhận yêu cầu. Nhân viên sẽ kiểm tra thông tin và xác nhận với anh/chị.",1,1,1,1,1,1,1,1,0,2,1
 A12,dat_ve,Hà Nội,Sa Pa,2026-12-07,,,,time;seats,"Anh/chị muốn đi chuyến 06:00 hay 22:00 tối nay, và đặt mấy vé ạ?",1,1,1,1,1,1,1,1,0,2,1

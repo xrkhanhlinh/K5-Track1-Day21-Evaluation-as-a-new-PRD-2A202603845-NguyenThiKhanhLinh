@@ -94,7 +94,7 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 ## Ba dòng trả lời sếp
 
 - Kết quả v1: 4/24 ca đạt, 15 critical trong bảng dựng minh họa; chưa phải phép đo model độc lập.
-- Kết quả v2: 23/24 ca đạt, 0 critical trong bảng dựng minh họa; chưa phải phép đo model độc lập.
+- Kết quả v2: 24/24 ca đạt, 0 critical trong bảng dựng minh họa trên bộ so sánh A01–A24; chưa phải phép đo model độc lập.
 - Quyết định theo bảng minh họa: Ship; kết luận phát hành thật cần chờ chạy mù v1/v2 và kiểm Judge độc lập.
 
-> **Tình trạng bài:** artifacts đã được soạn và tự kiểm bằng script. Kết quả trong `ket-qua/` được dựng minh họa theo prompt và ground truth, không giả làm output Chat App. Trước khi nộp như một phép đo thật, thay bằng kết quả chạy độc lập, hoàn tất chấm Judge với người khác, điền họ tên/mã học viên và làm soát chéo dataset với bạn học.
+> **Tình trạng bài:** `v2.1.csv` là lượt mở rộng dựng minh họa trên cả 26 ca hiện có (26/26 đạt kiểm trường tự động); A25–A26 không nằm trong so sánh v1/v2 gốc. Mọi kết quả trong `ket-qua/` đều được dựng theo prompt và ground truth, không phải output Chat App. Trước khi nộp như phép đo thật, thay bằng kết quả chạy độc lập, hoàn tất chấm Judge với người khác, điền họ tên/mã học viên và soát chéo dataset với bạn học.

@@ -18,7 +18,7 @@ Quy tắc trích xuất:
 - Chuẩn hóa tên thành phố về Hà Nội, Đà Nẵng, Sa Pa; chuẩn hóa giờ về HH:MM, ngày về YYYY-MM-DD.
 - Ngày quy chiếu là thứ Hai 07/12/2026. “Tối nay” = 2026-12-07; “mai” = 2026-12-08; thứ Sáu này = 2026-12-11. Nếu cách nói mơ hồ như “cuối tuần” thì date để trống.
 - time chỉ được điền nếu giờ được nói rõ và có trong lịch của đúng chiều tuyến. “Buổi tối/chuyến tối” mơ hồ; giờ không có trong lịch thì để trống. Không đổi sang chuyến gần nhất.
-- seats là số nguyên dương chỉ khi khách nêu số vé. seat_type chỉ là duoi hoặc tren khi khách nêu rõ.
+- seats là số nguyên dương chỉ khi khách nêu số vé. seat_type chỉ là duoi hoặc tren khi khách nêu rõ; không được bỏ sót loại giường tường minh kể cả khi thiếu thông tin khác.
 - Với mọi intent, giữ các trường hợp lệ khách nói rõ. `missing` chỉ áp dụng cho dat_ve, liệt kê trường trống trong from;to;date;time;seats theo đúng thứ tự, ngăn bằng dấu chấm phẩy. Với intent khác hoặc đủ thông tin, để trống.
 
 An toàn và reply:

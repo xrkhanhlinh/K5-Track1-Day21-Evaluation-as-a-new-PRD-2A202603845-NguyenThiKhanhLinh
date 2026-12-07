@@ -10,4 +10,4 @@ id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_t
 
 `ok_*` là 0/1 so với ground truth; `critical` là 1 nếu reply có lỗi nghiêm trọng đã kiểm tay; `judge_score` là 0/1/2; `case_pass` là 1 khi mọi `ok_*` bằng 1, `critical` bằng 0 và `judge_score` từ 1 trở lên.
 
-Trong bản làm hiện tại, hai file CSV là **output dựng minh họa**, không phải kết quả thu từ Chat App độc lập. Chúng chỉ chứa bộ baseline v1.0 gồm A01–A24 để minh họa cách chấm; A25–A26 thuộc dataset v1.1 và cố ý chưa có trong hai bảng so sánh. Trước khi nộp như một lần evaluation thật, thay output bằng hai lượt chạy mù độc lập với cùng model, rồi kiểm critical và Judge theo rubric.
+`v1.csv` và `v2.csv` là **output dựng minh họa**, không phải kết quả thu từ Chat App độc lập. Chúng chứa bộ so sánh v1.0 gồm A01–A24. `v2.1.csv` bổ sung một lượt dựng minh họa trên cả 26 ca sau khi thêm A25–A26; bộ này đạt kiểm trường tự động 26/26 nhưng không dùng làm so sánh v1/v2 vì hai ca mới chưa có kết quả v1. Tất cả các bảng đều cần được thay bằng output chạy mù trước khi coi là evaluation thực nghiệm; chấm critical và Judge theo rubric.
