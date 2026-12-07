@@ -89,7 +89,7 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: Nguyen Thi Khanh Linh
 - Mã học viên: 2A202603845
 - Bài đã chọn: A · Trợ lý đặt vé xe
-- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; output v1 A09–A24 và v2 A01–A24 chạy trên Gemini Medium. Metadata model/thời gian của v1 A01–A08 chưa được ghi lại.
+- Công cụ/model viết bộ artifacts: ChatGPT/Codex GPT-6 hỗ trợ soạn; output v1 A09–A24 chạy trên Gemini (Medium) lúc `2026-12-08T00:05:33+07:00`, và v2 A01–A24 chạy trên Gemini (Medium) lúc `2026-12-08T00:06:43+07:00`. Metadata model/thời gian của v1 A01–A08 chưa được ghi lại.
 
 ## Ba dòng trả lời sếp
 
